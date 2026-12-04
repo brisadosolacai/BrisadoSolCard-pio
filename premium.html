@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linha Premium • Copo Trufado 400ml | Brisa do Sol Açaí</title>
+  <meta name="description" content="Conheça os 5 sabores da Linha Premium Copo Trufado 400ml da Brisa do Sol Açaí: Ferrero Rocher, Supremo Maracujá, Leitinho Gold, Delícia de Abacaxi e Tentação de Pistache.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Berkshire+Swash&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="premium">
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="sub-banner">
+      <div class="container">
+        <h1>Linha Premium Trufado</h1>
+        <nav class="breadcrumb-pill" aria-label="Breadcrumb">
+          <a href="index.html">Início</a>
+          <span class="sep">/</span>
+          <a href="cardapio.html">Cardápio</a>
+          <span class="sep">/</span>
+          <span class="current">Copo Trufado 400ml</span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <!-- OBS Oficial do Cardápio Linha Premium -->
+        <div class="obs-banner">
+          <span class="obs-icon" aria-hidden="true">!</span>
+          <div>
+            <strong>OBS Linha Premium (Copo Trufado 400 ml):</strong> Base padrão: <strong>Açaí</strong>. Outros sabores de creme disponíveis <strong>sob encomenda (1 dia de antecedência)</strong>. Consulte os sabores disponíveis!
+          </div>
+        </div>
+
+        <!-- Seletor Interativo Estilo Single Product IceDelights -->
+        <div class="single-product-grid">
+          <div class="gallery-sticky">
+            <div class="gallery-shell">
+              <div class="gallery-thumbs" id="premiumThumbs"></div>
+              <div class="gallery-main-box" id="premiumMainBox">
+                <img src="assets/images/premium-ferrero.jpg" id="premiumMainImg" alt="Copo Trufado 400ml Brisa do Sol Açaí">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="config-header">
+              <div class="stars-row">★★★★★ <span style="color:var(--text-muted); font-size:0.86rem; margin-left:6px;" id="premiumRatingText">(5.0/5 • Copo Trufado 400 ml)</span></div>
+              <h2 class="config-title" id="premiumTitle">Ferrero Rocher</h2>
+              <div class="config-price-row">
+                <span class="config-price" id="premiumPrice">R$ 22,00</span>
+                <span class="config-extra-note">• Copo 400 ml generosamente trufado</span>
+              </div>
+              <p id="premiumDesc" style="color:var(--text-body); font-size:0.98rem;"></p>
+
+              <ul class="premium-layers-list" id="premiumLayersList"></ul>
+            </div>
+
+            <!-- Escolha de Sabor Rápida -->
+            <div class="config-block">
+              <div class="config-block-head">
+                <h3>1. Escolha o Sabor do Copo Trufado</h3>
+                <span class="limit-badge">5 Sabores Premium</span>
+              </div>
+              <div class="chips-wrap" id="premiumFlavorChips"></div>
+            </div>
+
+            <!-- Escolha da Base de Creme (Açaí padrão vs Sob Encomenda 1 dia) -->
+            <div class="config-block">
+              <div class="config-block-head">
+                <h3>2. Escolha a Base de Creme</h3>
+                <span class="limit-badge" id="premiumBaseBadge">Pronta Entrega</span>
+              </div>
+
+              <div class="base-choice-grid">
+                <button type="button" class="base-choice-btn active" id="baseDefaultBtn">
+                  <strong>Base Padrão: Açaí</strong>
+                  <span>Pronto na hora para Retirada ou Delivery</span>
+                </button>
+                <button type="button" class="base-choice-btn" id="baseCustomBtn">
+                  <strong>Outro Sabor de Creme</strong>
+                  <span>Sob encomenda (1 dia de antecedência)</span>
+                </button>
+              </div>
+
+              <div id="customCreamSelector" class="hidden" style="margin-top:14px;">
+                <p class="sub-group-label">Selecione o creme desejado (encomenda com 1 dia de antecedência):</p>
+                <div class="chips-wrap" id="premiumAltCreams"></div>
+              </div>
+            </div>
+
+            <!-- Acréscimos Opcionais (+ R$ 2,00) -->
+            <div class="config-block">
+              <div class="config-block-head">
+                <h3>3. Deseja algum Acréscimo Extra?</h3>
+                <span class="limit-badge">Opcional • + R$ 2,00 cada</span>
+              </div>
+              <div class="chips-wrap" id="premiumExtraChips"></div>
+            </div>
+
+            <!-- Quantidade & Botão Adicionar -->
+            <div class="add-bar">
+              <div class="qty-pill" aria-label="Quantidade">
+                <button type="button" id="premQtyMinus" aria-label="Diminuir">−</button>
+                <span id="premQtyValue">1</span>
+                <button type="button" id="premQtyPlus" aria-label="Aumentar">+</button>
+              </div>
+              <button type="button" class="btn btn-pink btn-lg" id="addPremiumBtn" style="flex:1;">
+                <span id="addPremiumLabel">Adicionar ao Carrinho • R$ 22,00</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vitrine Completa dos 5 Copos Trufados -->
+    <section class="section section-pastel">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Todos os <span>5 Sabores</span> Premium</h2>
+          <p>Clique em qualquer sabor para ver os detalhes acima ou adicione direto ao carrinho com base padrão de Açaí.</p>
+        </div>
+
+        <div class="products-grid-5" id="allPremiumCardsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/premium.js"></script>
+</body>
+</html>

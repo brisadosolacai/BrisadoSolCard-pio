@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre Nós &amp; Dúvidas Frequentes | Brisa do Sol Açaí</title>
+  <meta name="description" content="Conheça a Brisa do Sol Açaí — Sabor que vem da Praia. Tire suas dúvidas sobre tamanhos, acompanhamentos, Linha Premium e Delivery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Berkshire+Swash&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="sobre">
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="sub-banner">
+      <div class="container">
+        <h1>Sobre Nós</h1>
+        <nav class="breadcrumb-pill" aria-label="Breadcrumb">
+          <a href="index.html">Início</a>
+          <span class="sep">/</span>
+          <span class="current">Sobre &amp; Dúvidas</span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container story-grid">
+        <div class="story-media">
+          <div class="story-photo-wrap">
+            <img src="assets/images/premium-leitinho.jpg" alt="Copo Trufado Leitinho Gold Brisa do Sol Açaí">
+          </div>
+        </div>
+        <div class="story-content">
+          <div class="eyebrow-rule">Nossa Essência</div>
+          <h2>Sabor que Vem da <span>Praia</span>, Feito com Carinho</h2>
+          <p>
+            A <strong>Brisa do Sol Açaí</strong> nasceu para trazer refrescância, cremosidade de verdade e combinações generosas direto para o seu dia. Do clássico copo de 200ml até os nossos imponentes <strong>Copos Trufados 400ml da Linha Premium</strong>, cada pedido é montado na hora com atenção a cada camada.
+          </p>
+          <p>
+            Trabalhamos <strong>exclusivamente com Retirada ou Delivery</strong>, garantindo agilidade e temperatura ideal desde o preparo até a sua colherada.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="cardapio.html" class="btn btn-pink">Explorar Cardápio</a>
+            <a href="contato.html" class="btn btn-purple-outline">Falar no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-pastel">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Por que Escolher a <span>Brisa do Sol</span>?</h2>
+          <p>Qualidade percebida na textura, no recheio e na praticidade do pedido online.</p>
+        </div>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3>9 Cremes Artesanais</h3>
+            <p>Açaí, Ninho Trufado, Creme de Tapioca, Cupuaçu, Babaloo Morango, Menta com chocolate, Abacaxi Suíço, Floresta Negra e Chiclete com banana.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M12 12 2.1 9.1"/></svg>
+            </div>
+            <h3>Linha Premium Trufada</h3>
+            <p>Copos de 400ml com recheios generosos de Ferrero Rocher, Supremo Maracujá, Leitinho Gold, Delícia de Abacaxi e Tentação de Pistache.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="m16 8 4 0 3 3 0 5-7 0z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3>Retirada &amp; Delivery Rápido</h3>
+            <p>Monte seu pedido completo aqui no site e envie direto para o nosso WhatsApp (84) 99452-7534 sem filas nem confusão.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Dúvidas <span>Frequentes</span></h2>
+          <p>Tudo o que você precisa saber sobre nosso cardápio, extras e encomendas especiais.</p>
+        </div>
+
+        <div class="faq-list" id="faqAccordion"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    (function () {
+      window.BRISA_STORE.mountSharedChrome("sobre");
+      const list = document.getElementById("faqAccordion");
+      if (!list) return;
+      list.innerHTML = window.BRISA_DATA.FAQS.map(
+        (item, idx) => `
+        <div class="faq-item ${idx === 0 ? "open" : ""}">
+          <button type="button" class="faq-question" aria-expanded="${idx === 0 ? "true" : "false"}">
+            <span>${window.BRISA_STORE.escapeHtml(item.q)}</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" style="${idx === 0 ? "max-height:260px;" : ""}">
+            <div class="faq-answer-inner">${window.BRISA_STORE.escapeHtml(item.a)}</div>
+          </div>
+        </div>
+      `
+      ).join("");
+
+      list.querySelectorAll(".faq-question").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          const ans = item.querySelector(".faq-answer");
+          const isOpen = item.classList.contains("open");
+
+          list.querySelectorAll(".faq-item").forEach((other) => {
+            other.classList.remove("open");
+            other.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+            other.querySelector(".faq-answer").style.maxHeight = null;
+          });
+
+          if (!isOpen) {
+            item.classList.add("open");
+            btn.setAttribute("aria-expanded", "true");
+            ans.style.maxHeight = ans.scrollHeight + "px";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

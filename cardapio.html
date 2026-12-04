@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio Completo | Brisa do Sol Açaí</title>
+  <meta name="description" content="Explore todos os produtos da Brisa do Sol Açaí: Copos Trufados 400ml, Açaí Tradicional, Açaí Gourmet, Açaí na Garrafa e Milk Shake.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Berkshire+Swash&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cardapio">
+  <div id="siteHeader"></div>
+
+  <main>
+    <!-- Sub-Banner estilo IceDelights -->
+    <section class="sub-banner">
+      <div class="container">
+        <h1>Nosso Cardápio</h1>
+        <nav class="breadcrumb-pill" aria-label="Breadcrumb">
+          <a href="index.html">Início</a>
+          <span class="sep">/</span>
+          <span class="current">Cardápio</span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <!-- Barra superior estilo IceDelights shop1.html -->
+        <div class="shop-toolbar">
+          <div class="pill-search">
+            <input type="search" id="shopSearchInput" placeholder="Buscar no cardápio..." aria-label="Buscar no cardápio">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+
+          <div class="toolbar-center">
+            <div class="view-toggle" role="group" aria-label="Modo de exibição">
+              <button type="button" class="view-btn active" id="gridViewBtn" aria-label="Visualização em grade">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              </button>
+              <button type="button" class="view-btn" id="listViewBtn" aria-label="Visualização em lista">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>
+              </button>
+            </div>
+            <span class="results-count" id="shopResultsCount">Exibindo 13 produtos</span>
+          </div>
+
+          <select class="sort-select" id="shopSortSelect" aria-label="Ordenar produtos">
+            <option value="featured">Ordenação Padrão</option>
+            <option value="price-asc">Menor Preço</option>
+            <option value="price-desc">Maior Preço</option>
+            <option value="name-asc">Nome (A – Z)</option>
+          </select>
+        </div>
+
+        <div class="shop-layout">
+          <!-- Sidebar de Filtros -->
+          <aside class="shop-sidebar">
+            <div class="sidebar-block">
+              <h3>Categorias</h3>
+              <div class="cat-filter-list" id="catFilterList"></div>
+            </div>
+
+            <div class="sidebar-block">
+              <h3>Filtrar por Preço</h3>
+              <div class="price-range-wrap">
+                <input type="range" id="priceMaxRange" min="8" max="25" step="1" value="25" aria-label="Preço máximo">
+                <p class="price-range-label">Faixa: <strong>R$ 8,00 – <span id="priceMaxValue">R$ 25,00</span></strong></p>
+              </div>
+            </div>
+
+            <div class="sidebar-block">
+              <h3>Destaques da Casa</h3>
+              <div class="featured-mini-list" id="sidebarFeaturedList"></div>
+            </div>
+
+            <div class="sidebar-info-card">
+              <strong>Personalize cada camada</strong>
+              <p>Nos combos Tradicional e Gourmet você monta seu copo escolhendo cremes, acompanhamentos e coberturas. Qualquer acréscimo extra custa <strong>R$ 2,00</strong>.</p>
+              <a href="montar.html" class="btn btn-purple btn-sm btn-full" style="margin-top:12px;">Abrir Montador</a>
+            </div>
+          </aside>
+
+          <!-- Grade de Produtos -->
+          <div>
+            <div class="products-grid-3" id="shopProductsGrid"></div>
+            <div class="cart-empty-box hidden" id="shopEmptyState">
+              <h3>Nenhum produto encontrado</h3>
+              <p>Tente ajustar o filtro de categoria, preço máximo ou termo de busca.</p>
+              <button type="button" class="btn btn-pink" id="resetShopFiltersBtn">Limpar Filtros</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/cardapio.js"></script>
+</body>
+</html>

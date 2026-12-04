@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Montar Açaí | Brisa do Sol Açaí</title>
+  <meta name="description" content="Monte seu Açaí Tradicional, Açaí Gourmet, Açaí na Garrafa 400ml ou Milk Shake 400ml na Brisa do Sol Açaí. Acréscimo de qualquer ingrediente: R$ 2,00.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Berkshire+Swash&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="montar">
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="sub-banner">
+      <div class="container">
+        <h1>Montar seu Açaí</h1>
+        <nav class="breadcrumb-pill" aria-label="Breadcrumb">
+          <a href="index.html">Início</a>
+          <span class="sep">/</span>
+          <a href="cardapio.html">Cardápio</a>
+          <span class="sep">/</span>
+          <span class="current">Montar Açaí</span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <!-- Abas de seleção de linha -->
+        <div class="line-pill-tabs" id="builderLineTabs" role="tablist" aria-label="Escolher tipo de produto">
+          <button type="button" class="line-pill-btn active" data-line="trad" role="tab">Açaí Tradicional</button>
+          <button type="button" class="line-pill-btn" data-line="gour" role="tab">Açaí Gourmet</button>
+          <button type="button" class="line-pill-btn" data-line="garrafa" role="tab">Açaí na Garrafa 400ml</button>
+          <button type="button" class="line-pill-btn" data-line="milkshake" role="tab">Milk Shake 400ml</button>
+        </div>
+
+        <div class="single-product-grid">
+          <!-- Coluna Esquerda Sticky: Galeria estilo IceDelights + Resumo em Tempo Real -->
+          <div class="gallery-sticky">
+            <div class="gallery-shell">
+              <div class="gallery-thumbs" id="builderGalleryThumbs">
+                <button type="button" class="thumb-tab active" data-thumb-line="trad" aria-label="Açaí Tradicional">
+                  <img src="assets/images/hero-acai.jpg" alt="Açaí Tradicional">
+                </button>
+                <button type="button" class="thumb-tab" data-thumb-line="gour" aria-label="Açaí Gourmet">
+                  <img src="assets/images/acai-gourmet.jpg" alt="Açaí Gourmet">
+                </button>
+                <button type="button" class="thumb-tab" data-thumb-line="garrafa" aria-label="Açaí na Garrafa 400ml">
+                  <img src="assets/images/acai-garrafa.jpg" alt="Açaí na Garrafa">
+                </button>
+                <button type="button" class="thumb-tab" data-thumb-line="milkshake" aria-label="Milk Shake 400ml">
+                  <img src="assets/images/milkshake.jpg" alt="Milk Shake 400ml">
+                </button>
+              </div>
+              <div class="gallery-main-box" id="builderMainImageBox">
+                <img src="assets/images/hero-acai.jpg" id="builderMainImage" alt="Prévia do seu pedido Brisa do Sol Açaí">
+              </div>
+            </div>
+
+            <div class="live-cup-summary">
+              <h4>
+                <span>Resumo da Montagem</span>
+                <span id="summarySizeBadge" class="summary-pill">200 ml</span>
+              </h4>
+              <div class="live-summary-chips" id="liveSummaryChips"></div>
+              <div class="live-summary-lines" id="liveSummaryLines"></div>
+              <div class="live-summary-total">
+                <span>Total unitário</span>
+                <strong id="liveUnitTotal">R$ 8,00</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Configurador Passo a Passo -->
+          <div class="configurator-col">
+            <div class="config-header">
+              <div class="stars-row" aria-label="5 de 5 estrelas">★★★★★ <span style="color:var(--text-muted); font-size:0.86rem; margin-left:6px;">(4.9/5 • Feito na hora)</span></div>
+              <h2 class="config-title" id="configTitle">Açaí Tradicional</h2>
+              <div class="config-price-row">
+                <span class="config-price" id="configPrice">R$ 8,00</span>
+                <span class="config-extra-note">• Acréscimo de qualquer ingrediente: R$ 2,00</span>
+              </div>
+              <p id="configDesc" style="color:var(--text-body); font-size:0.95rem;"></p>
+            </div>
+
+            <!-- Bloco Tamanhos (Tradicional / Gourmet) -->
+            <div class="config-block" id="blockSizes">
+              <div class="config-block-head">
+                <h3>Escolha o Tamanho</h3>
+                <span class="limit-badge" id="sizeRuleBadge">Combos &amp; Tamanhos</span>
+              </div>
+              <div class="size-options-grid" id="sizeOptionsGrid"></div>
+            </div>
+
+            <!-- Bloco 1: Cremes -->
+            <div class="config-block" id="blockCreams">
+              <div class="config-block-head">
+                <h3>1. Escolha o seu Creme</h3>
+                <span class="limit-badge" id="creamsBadge">0 / 2 grátis</span>
+              </div>
+              <div class="chips-wrap" id="creamsChips"></div>
+            </div>
+
+            <!-- Bloco 2: Acompanhamentos -->
+            <div class="config-block" id="blockToppings">
+              <div class="config-block-head">
+                <h3>2. Acompanhamentos</h3>
+                <span class="limit-badge" id="toppingsBadge">0 / 2 grátis</span>
+              </div>
+              <p class="sub-group-label">Tradicional</p>
+              <div class="chips-wrap" id="toppingsTradChips"></div>
+              <p class="sub-group-label" id="toppingsGourmetLabel">Gourmet</p>
+              <div class="chips-wrap" id="toppingsGourmetChips"></div>
+            </div>
+
+            <!-- Bloco 3: Adicionais (Recheio, Frutas, Coberturas) -->
+            <div class="config-block" id="blockFillings">
+              <div class="config-block-head">
+                <h3>3. Adicionais — Recheio (Gourmet)</h3>
+                <span class="limit-badge" id="fillingsBadge">Opcional (+ R$ 2,00)</span>
+              </div>
+              <div class="chips-wrap" id="fillingsChips"></div>
+            </div>
+
+            <div class="config-block" id="blockFruits">
+              <div class="config-block-head">
+                <h3>Frutas Frescas</h3>
+                <span class="limit-badge" id="fruitsBadge">Opcional (+ R$ 2,00)</span>
+              </div>
+              <div class="chips-wrap" id="fruitsChips"></div>
+            </div>
+
+            <div class="config-block" id="blockSyrups">
+              <div class="config-block-head">
+                <h3>Coberturas / Caldas</h3>
+                <span class="limit-badge" id="syrupsBadge">0 / 1 grátis</span>
+              </div>
+              <div class="chips-wrap" id="syrupsChips"></div>
+            </div>
+
+            <!-- Bloco Garrafa Info -->
+            <div class="config-block hidden" id="blockGarrafaNote">
+              <div class="obs-banner" style="margin-bottom:0;">
+                <span class="obs-icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Receita Oficial da Garrafa 400 ml:</strong> Açaí cremoso + Leite em Pó + Leite Condensado por <strong>R$ 13,00</strong>. Caso queira adicionar ingredientes extras (+ R$ 2,00 cada), selecione abaixo!
+                </div>
+              </div>
+            </div>
+
+            <!-- Barra de Quantidade + Adicionar ao Carrinho -->
+            <div class="add-bar">
+              <div class="qty-pill" aria-label="Quantidade">
+                <button type="button" id="builderQtyMinus" aria-label="Diminuir quantidade">−</button>
+                <span id="builderQtyValue">1</span>
+                <button type="button" id="builderQtyPlus" aria-label="Aumentar quantidade">+</button>
+              </div>
+
+              <button type="button" class="btn btn-pink btn-lg" id="addBuilderToCartBtn" style="flex:1;">
+                <span id="addBtnLabel">Adicionar ao Carrinho • R$ 8,00</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Abas Secundárias de Informações (estilo IceDelights single-product) -->
+        <div class="detail-tabs-section">
+          <div class="detail-tabs-nav" role="tablist">
+            <button type="button" class="detail-tab-btn active" data-tab="tab-tabela">Tabela de Tamanhos &amp; Limites</button>
+            <button type="button" class="detail-tab-btn" data-tab="tab-ingredientes">Lista Completa de Ingredientes</button>
+            <button type="button" class="detail-tab-btn" data-tab="tab-entrega">Retirada &amp; Delivery</button>
+          </div>
+
+          <div class="detail-tab-panel active" id="tab-tabela">
+            <table class="menu-rules-table">
+              <thead>
+                <tr>
+                  <th>Linha &amp; Tamanho</th>
+                  <th>Preço Base</th>
+                  <th>O que está incluso</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Açaí Tradicional 200 ml</strong></td>
+                  <td style="color:var(--pink);font-weight:700;">R$ 8,00</td>
+                  <td>2 cremes • 2 acompanhamentos tradicionais • 1 cobertura</td>
+                </tr>
+                <tr>
+                  <td><strong>Açaí Tradicional 300 ml</strong></td>
+                  <td style="color:var(--pink);font-weight:700;">R$ 13,00</td>
+                  <td>2 cremes • 3 acompanhamentos tradicionais • 1 cobertura</td>
+                </tr>
+                <tr>
+                  <td><strong>Açaí Tradicional 500 ml</strong></td>
+                  <td style="color:var(--pink);font-weight:700;">R$ 17,00</td>
+                  <td>2 cremes • 5 acompanhamentos tradicionais • 1 cobertura</td>
+                </tr>
+                <tr>
+                  <td><strong>Açaí Gourmet 200 ml</strong></td>
+                  <td style="color:var(--pink);font-weight:700;">R$ 10,00</td>
+                  <td>2 cremes • 2 acompanhamentos • 1 recheio • 1 cobertura + 1 fruta</td>
+                </tr>
+                <tr>
+                  <td><strong>Açaí Gourmet 300 ml</strong></td>
+                  <td style="color:var(--pink);font-weight:700;">R$ 15,00</td>
+                  <td>2 cremes • 3 acompanhamentos • 1 recheio • 1 cobertura + 1 fruta</td>
+                </tr>
+                <tr>
+                  <td><strong>Açaí Gourmet 500 ml</strong></td>
+                  <td style="color:var(--pink);font-weight:700;">R$ 20,00</td>
+                  <td>3 cremes • 4 acompanhamentos • 1 recheio • 1 cobertura + 1 fruta</td>
+                </tr>
+                <tr>
+                  <td><strong>Açaí na Garrafa 400 ml</strong></td>
+                  <td style="color:var(--pink);font-weight:700;">R$ 13,00</td>
+                  <td>Açaí + leite em pó + leite condensado</td>
+                </tr>
+                <tr>
+                  <td><strong>Milk Shake 400 ml</strong></td>
+                  <td style="color:var(--pink);font-weight:700;">R$ 13,00</td>
+                  <td>Escolha qualquer sabor de creme e cobertura</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="detail-tab-panel" id="tab-ingredientes">
+            <p style="margin-bottom:12px;"><strong>9 Cremes disponíveis:</strong> Açaí, Ninho Trufado, Creme de Tapioca, Cupuaçu, Babaloo Morango, Menta com chocolate, Abacaxi Suíço, Floresta Negra e Chiclete com banana.</p>
+            <p style="margin-bottom:12px;"><strong>Acompanhamentos Tradicionais:</strong> Leite em Pó, Farinha Láctea, M&amp;Ms, Jujuba, Sucrilho / Cereal, Granola, Paçoca e Chocoball.</p>
+            <p style="margin-bottom:12px;"><strong>Acompanhamentos Gourmet:</strong> Bis, Gotas de Chocolate, Canudinho e Ovomaltine.</p>
+            <p style="margin-bottom:12px;"><strong>Recheios Gourmet:</strong> Pistache e Chocolate ao leite. • <strong>Frutas:</strong> Banana e Uva. • <strong>Coberturas/Caldas:</strong> Morango, Chocolate e Leite Condensado.</p>
+            <p><strong>Acréscimo de qualquer ingrediente extra:</strong> R$ 2,00 por item.</p>
+          </div>
+
+          <div class="detail-tab-panel" id="tab-entrega">
+            <p style="margin-bottom:12px;">Atendimento <strong>exclusivo para Retirada ou Delivery</strong>. Após montar todos os seus copos e adicionar ao carrinho, finalize o pedido na página <a href="carrinho.html" style="color:var(--pink);font-weight:700;">Carrinho de Compras</a> com envio automático para o WhatsApp <strong>(84) 99452-7534</strong>.</p>
+            <p>Quer experimentar nossos copos prontos de 400ml? Confira também a <a href="premium.html" style="color:var(--purple);font-weight:700;">Linha Premium — Copo Trufado 400ml</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal elegante de confirmação de ingrediente extra (+ R$ 2,00) -->
+  <div class="extra-modal-overlay hidden" id="extraConfirmModal" role="dialog" aria-modal="true" aria-labelledby="extraModalTitle">
+    <div class="extra-modal-box">
+      <h4 id="extraModalTitle">Ingrediente Adicional</h4>
+      <p id="extraModalText"></p>
+      <div class="extra-modal-actions">
+        <button type="button" class="btn btn-soft" id="extraCancelBtn">Cancelar</button>
+        <button type="button" class="btn btn-pink" id="extraConfirmBtn">Adicionar (+ R$ 2,00)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/montar.js"></script>
+</body>
+</html>

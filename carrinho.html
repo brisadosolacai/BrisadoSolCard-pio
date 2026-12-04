@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho de Compras | Brisa do Sol Açaí</title>
+  <meta name="description" content="Revise seus itens no Carrinho de Compras da Brisa do Sol Açaí, escolha Retirada ou Delivery e finalize seu pedido pelo WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Berkshire+Swash&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="carrinho">
+  <div id="siteHeader"></div>
+
+  <main>
+    <!-- Sub-Banner idêntico ao IceDelights Shopping Cart -->
+    <section class="sub-banner">
+      <div class="container">
+        <h1>Carrinho de Compras</h1>
+        <nav class="breadcrumb-pill" aria-label="Breadcrumb">
+          <a href="index.html">Início</a>
+          <span class="sep">/</span>
+          <span class="current">Carrinho</span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <div class="cart-page-grid">
+          <!-- Coluna Esquerda: Tabela do Carrinho -->
+          <div>
+            <div class="cart-table-head-bar">
+              <h2>Carrinho de Compras</h2>
+              <span id="cartItemsCounter">(00 Itens)</span>
+            </div>
+
+            <div id="cartTableWrapper">
+              <div class="cart-col-labels">
+                <span>Detalhes do Produto</span>
+                <span>Preço</span>
+                <span>Quantidade</span>
+                <span>Total</span>
+                <span></span>
+              </div>
+              <div id="cartRowsContainer"></div>
+            </div>
+
+            <!-- Estado Vazio -->
+            <div class="cart-empty-box hidden" id="cartEmptyBox">
+              <h3>Seu carrinho está vazio</h3>
+              <p>Monte seu Açaí Tradicional ou Gourmet do seu jeito, ou escolha um dos nossos Copos Trufados 400ml da Linha Premium.</p>
+              <div class="cart-empty-actions">
+                <a href="montar.html" class="btn btn-pink">Montar meu Açaí</a>
+                <a href="premium.html" class="btn btn-purple">Ver Linha Premium</a>
+                <a href="cardapio.html" class="btn btn-soft">Abrir Cardápio</a>
+              </div>
+            </div>
+
+            <div class="cart-bottom-links" id="cartBottomLinks">
+              <a href="cardapio.html" class="continue-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span>Continuar Comprando</span>
+              </a>
+              <button type="button" class="clear-cart-link" id="clearCartBtn">Esvaziar carrinho</button>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Order Summary Card com borda roxa no topo -->
+          <aside class="order-summary-card">
+            <h3>Resumo do Pedido</h3>
+
+            <!-- Exclusivo Retirada ou Delivery -->
+            <div class="delivery-toggle" role="tablist" aria-label="Modalidade do pedido">
+              <button type="button" class="active" data-mode="delivery" role="tab" aria-selected="true">🛵 Delivery</button>
+              <button type="button" data-mode="retirada" role="tab" aria-selected="false">🛍️ Retirada</button>
+            </div>
+
+            <form id="checkoutForm" class="checkout-fields" novalidate>
+              <div class="field-group">
+                <label for="custName">Seu nome *</label>
+                <input type="text" id="custName" placeholder="Ex: Maria Clara" required>
+              </div>
+
+              <div id="deliveryAddressFields">
+                <div class="field-group" style="margin-bottom:12px;">
+                  <label for="custAddress">Endereço de entrega (Rua e nº) *</label>
+                  <input type="text" id="custAddress" placeholder="Ex: Rua das Flores, 120">
+                </div>
+                <div class="field-group" style="margin-bottom:12px;">
+                  <label for="custNeighborhood">Bairro</label>
+                  <input type="text" id="custNeighborhood" placeholder="Ex: Centro">
+                </div>
+                <div class="field-group">
+                  <label for="custReference">Ponto de referência</label>
+                  <input type="text" id="custReference" placeholder="Ex: Próximo à praça">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="custPayment">Forma de pagamento</label>
+                <select id="custPayment">
+                  <option value="Pix">Pix</option>
+                  <option value="Cartão de Crédito/Débito">Cartão de Crédito/Débito</option>
+                  <option value="Dinheiro">Dinheiro</option>
+                </select>
+              </div>
+
+              <div class="field-group hidden" id="changeForGroup">
+                <label for="custChange">Troco para quanto?</label>
+                <input type="text" id="custChange" placeholder="Ex: R$ 50,00 ou Não precisa">
+              </div>
+
+              <div class="field-group">
+                <label for="custNotes">Observações (opcional)</label>
+                <textarea id="custNotes" rows="2" placeholder="Ex: Mandar colher, sem leite condensado por cima..."></textarea>
+              </div>
+            </form>
+
+            <div class="summary-section-label">Detalhes do Pedido:</div>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong id="summarySubtotal">R$ 0,00</strong>
+            </div>
+            <div class="summary-row">
+              <span id="summaryDeliveryLabel">Entrega (Delivery)</span>
+              <strong id="summaryDeliveryValue">A combinar</strong>
+            </div>
+
+            <div class="summary-grand-total">
+              <span>Total Geral</span>
+              <strong id="summaryGrandTotal">R$ 0,00</strong>
+            </div>
+
+            <button type="button" class="btn btn-pink btn-full btn-lg" id="checkoutWhatsAppBtn">
+              <span>Finalizar no WhatsApp</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+
+            <button type="button" class="btn btn-soft btn-full btn-sm" id="copyOrderBtn" style="margin-top:10px;">
+              Copiar resumo do pedido
+            </button>
+
+            <div class="summary-trust">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Atendimento exclusivo para <strong>Retirada ou Delivery</strong> via WhatsApp <strong>(84) 99452-7534</strong>. Pedido preparado fresquinho na hora.</span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Sugestões Rápidas abaixo do Carrinho -->
+        <div style="margin-top: 76px;">
+          <div class="section-heading" style="margin-bottom:34px;">
+            <h2>Complete seu <span>Pedido</span></h2>
+            <p>Adicione um Copo Trufado 400ml, Açaí na Garrafa ou Milk Shake em um clique.</p>
+          </div>
+          <div class="products-grid-4" id="cartUpsellGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/carrinho.js"></script>
+</body>
+</html>
